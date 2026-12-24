@@ -14,7 +14,7 @@ sem impressora 3D. Voa 15 km em cerca de 20 minutos, em circuito ao redor do pil
 |---|---|
 | [`AEROMODELO-VTOL.pdf`](AEROMODELO-VTOL.pdf) | Tudo em um documento, para ler ou imprimir |
 | [`PROJETO.md`](PROJETO.md) | Conceito, números principais e regras de voo no Brasil |
-| [`docs/01`](docs/01-lista-de-compras.md) | Lista de compras |
+| [`docs/01`](docs/01-lista-de-compras.md) | Lista de compras, onde comprar e em que ordem |
 | [`docs/02`](docs/02-planta-e-medidas.md) | Planta e medidas |
 | [`docs/03`](docs/03-construcao-passo-a-passo.md) | Construção |
 | [`docs/04`](docs/04-eletronica-e-fiacao.md) | Eletrônica e fiação |

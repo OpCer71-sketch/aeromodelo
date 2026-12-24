@@ -22,7 +22,7 @@ mas voou cerca de 2 m/s mais rápido que o pedido. O pitot dá mais margem contr
 |---|---|---|---|
 | Motor vertical | **2306, 2300–2400 KV**, ~30 g (ex.: Emax ECO II 2306 2400KV) | 4 | R$ 500 |
 | Motor de cruzeiro | 2216 900 KV | 1 | R$ 170 |
-| ESC vertical | **45 A** BLHeli_S 4S com DShot, individual | 4 | R$ 400* |
+| ESC vertical | **45 A** BLHeli_S 4S com DShot, individual | 4 | R$ 430 |
 | ESC de cruzeiro | 40 A 4S | 1 | R$ 100 |
 | Hélice vertical | 6×3,5 ou 6×4, metade de cada sentido + reservas | 8 | R$ 60* |
 | Hélice de cruzeiro | 9×6E | 3 | R$ 60* |
@@ -85,9 +85,38 @@ Emenda do tubo: corte 2 × 750 mm e una com um bastão de carbono Ø8 mm de 200 
 
 | Cenário | Total |
 |---|---|
-| Completo | **~R$ 4.225** |
-| Sem o pitot | ~R$ 3.945 |
-| Já tendo rádio e carregador | ~R$ 3.475 |
+| Completo | **~R$ 4.255** |
+| Sem o pitot | ~R$ 3.975 |
+| Já tendo rádio e carregador | ~R$ 3.505 |
 
-Comprar no exterior sai mais barato, mas some imposto e prazo. O rádio pode ser usado.
+Os totais não incluem frete nem imposto de importação, então podem subir com os itens que só aparecem fora
+do Brasil (abaixo). O rádio pode ser usado.
 Não economize na placa, no GPS, na bateria nem nos parafusos das barras.
+
+## Onde comprar
+
+Tudo pode ser comprado pela internet, mas nem tudo em loja brasileira. Situação dos itens mais difíceis em
+**24/12/2026** (confira estoque, entrega ao Brasil e imposto antes de pagar):
+
+| Item | Situação |
+|---|---|
+| Controladora F405 WING Mini | Mercado Livre: [um anúncio indisponível](https://www.mercadolivre.com.br/flight-controller-speedybee-f405-mini-for-fixed-wing/p/MLB2002817578) e [outro sem estoque claro](https://www.mercadolivre.com.br/speedybeemini-controlador-de-voo--f405-wing-fc-80a-c-gps/up/MLBU739962760). [Loja de fora](https://soarskyrc.com/products/speedybee-f405-wing-mini-fixed-wing-flight-controller): US$ 80 |
+| Motores 2306 2400 KV | Só achados fora: [US$ 16](https://www.bhphotovideo.com/c/product/1818743-REG/emax_eco223062400_eco_ii_2306_brushless.html) a US$ 22 cada |
+| ESC 45 A individual | [Mercado Livre](https://lista.mercadolivre.com.br/esc-45a): ~R$ 430 o kit com 4; muitos vêm da China |
+| Hélices 6×3,5 | Só achadas [fora](https://www.flycamdrones.com/product/hqprop-6x3-5x3-6035-6-inch-3-blade-propellers-set-2x-cw-2x-ccw-poly-carbonate/): 3 pás, furo de 5 mm, os dois sentidos de giro |
+| Pitot MS4525DO | [AliExpress](https://www.aliexpress.us/item/3256808536545810.html): ~US$ 49 |
+
+- **No Brasil, pela internet:** rádio, GPS, bateria, carregador, servos e tubo de carbono. Prefira bateria de
+  vendedor no Brasil: LiPo tem restrição no transporte aéreo.
+- **Na sua cidade:** foamboard (papelaria ou loja de maquete, onde dá para pesar a placa e ela não chega
+  amassada); alumínio, compensado, parafusos e colas (loja de ferragens).
+
+### Ordem de compra
+
+1. Controladora e motores: são os mais difíceis, e o resto depende deles.
+2. ESCs, hélices, GPS e pitot.
+3. Rádio, servos e materiais da estrutura.
+4. Bateria por último, para não envelhecer parada.
+
+**Não troque** os motores por 1700 ou 1950 KV só porque são mais fáceis de achar. Se usar outra controladora,
+revise antes a fiação (`docs/04`) e os parâmetros (`docs/05`).
