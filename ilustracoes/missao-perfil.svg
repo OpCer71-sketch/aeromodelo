@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="sans-serif">
+<title>Missão — 15 km em circuito, com o avião sempre à vista</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#36c"/></marker></defs>
+<rect width="1000" height="560" fill="#fdfdfa"/>
+<text x="500.0" y="30.0" font-size="20" fill="#222" text-anchor="middle" font-weight="bold">Missão — 15 km em circuito, com o avião sempre à vista</text>
+<text x="500.0" y="50.0" font-size="12" fill="#666" text-anchor="middle">vista de cima e perfil de altitude</text>
+<circle cx="235.0" cy="285.0" r="186.0" fill="#f3f8f3" stroke="#999" stroke-width="1.5" stroke-dasharray="3,4"/>
+<circle cx="235.0" cy="285.0" r="173.6" fill="none" stroke="#c00" stroke-width="1.5" stroke-dasharray="8,5"/>
+<circle cx="235.0" cy="285.0" r="124.0" fill="none" stroke="#36c" stroke-width="3"/>
+<path d="M225,161.0 l14,0" fill="none" stroke="#36c" stroke-width="3" marker-end="url(#a)"/>
+<rect x="230.0" y="280.0" width="10.0" height="10.0" fill="#080" stroke="#080" stroke-width="1.5"/>
+<text x="235.0" y="309.0" font-size="11" fill="#080" text-anchor="middle" font-weight="bold">piloto + VTOL</text>
+<line x1="242.0" y1="285.0" x2="359.0" y2="285.0" stroke="#08c" stroke-width="1"/>
+<text x="305.0" y="279.0" font-size="11" fill="#08c" text-anchor="middle">200 m</text>
+<text x="235.0" y="151.0" font-size="11" fill="#36c" text-anchor="middle">12 voltas (1.257 m cada)</text>
+<text x="235.0" y="450.6" font-size="10" fill="#c00" text-anchor="middle">cerca: 280 m</text>
+<text x="235.0" y="487.0" font-size="10" fill="#666" text-anchor="middle">limite recreativo: 300 m</text>
+<line x1="500.0" y1="280.0" x2="940.0" y2="280.0" stroke="#333" stroke-width="1.5"/>
+<line x1="500.0" y1="280.0" x2="500.0" y2="103.2" stroke="#333" stroke-width="1.5"/>
+<line x1="500.0" y1="124.0" x2="940.0" y2="124.0" stroke="#bbb" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="494.0" y="128.0" font-size="10" fill="#888" text-anchor="end">60 m</text>
+<line x1="500.0" y1="163.0" x2="940.0" y2="163.0" stroke="#bbb" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="494.0" y="167.0" font-size="10" fill="#888" text-anchor="end">45 m</text>
+<line x1="500.0" y1="202.0" x2="940.0" y2="202.0" stroke="#bbb" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="494.0" y="206.0" font-size="10" fill="#888" text-anchor="end">30 m</text>
+<text x="940.0" y="119.0" font-size="10" fill="#888" text-anchor="end">limite recreativo</text>
+<path d="M508,280 L508,202.0 L560,163.0 L870,163.0 L900,202.0 L930,202.0 L930,280" fill="none" stroke="#36c" stroke-width="3" />
+<text x="514.0" y="259.2" font-size="10" fill="#36c" text-anchor="start">sobe na vertical</text>
+<text x="715.0" y="179.0" font-size="11" fill="#36c" text-anchor="middle">12 voltas a 14 m/s</text>
+<text x="924.0" y="259.2" font-size="10" fill="#36c" text-anchor="end">pousa na vertical</text>
+<text x="500.0" y="298.0" font-size="10" fill="#333" text-anchor="start">decolagem</text>
+<text x="940.0" y="298.0" font-size="10" fill="#333" text-anchor="end">pouso</text>
+<rect x="500.0" y="325.0" width="440.0" height="116.0" fill="#f6f6f2" stroke="#ccc" stroke-width="1"/>
+<text x="514.0" y="344.0" font-size="12" fill="#222" text-anchor="start" font-weight="bold">Tempo e energia (estimados)</text>
+<text x="514.0" y="363.0" font-size="11" fill="#333" text-anchor="start">Distância: 15,1 km · tempo: 20 min sem vento</text>
+<text x="514.0" y="381.0" font-size="11" fill="#333" text-anchor="start">Pairado: 2 min a ~589 W = 20 Wh</text>
+<text x="514.0" y="399.0" font-size="11" fill="#333" text-anchor="start">Cruzeiro: ~86 W = 26 Wh</text>
+<text x="514.0" y="417.0" font-size="11" fill="#333" text-anchor="start">Uso da bateria (74 Wh): 61% sem vento, 65% com 5 m/s</text>
+<text x="514.0" y="435.0" font-size="11" fill="#333" text-anchor="start">Pouse com 25% ou mais. Limite de vento: 5 m/s.</text>
+</svg>

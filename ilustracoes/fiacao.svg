@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" font-family="sans-serif">
+<title>Fiação — QuadPlane com SpeedyBee F405 WING Mini</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#36c"/></marker></defs>
+<rect width="1000" height="690" fill="#fdfdfa"/>
+<text x="500.0" y="30.0" font-size="20" fill="#222" text-anchor="middle" font-weight="bold">Fiação — QuadPlane com SpeedyBee F405 WING Mini</text>
+<text x="500.0" y="50.0" font-size="12" fill="#666" text-anchor="middle">vermelho = potência · azul = sinal · verde = dados</text>
+<rect x="40.0" y="85.0" width="150.0" height="56.0" fill="#efe" stroke="#080" stroke-width="2"/>
+<text x="115.0" y="108.0" font-size="12" fill="#080" text-anchor="middle" font-weight="bold">LiPo 4S 5000 mAh</text>
+<text x="115.0" y="126.0" font-size="10" fill="#080" text-anchor="middle">≥ 30C · XT60</text>
+<rect x="370.0" y="75.0" width="260.0" height="110.0" fill="#ffd" stroke="#c60" stroke-width="2"/>
+<text x="500.0" y="98.0" font-size="13" fill="#c60" text-anchor="middle" font-weight="bold">SpeedyBee F405 WING Mini</text>
+<text x="500.0" y="118.0" font-size="10" fill="#666" text-anchor="middle">sensor de corrente: 90 A contínuos</text>
+<text x="500.0" y="134.0" font-size="10" fill="#666" text-anchor="middle">BEC de servos 4,5 A em 5 V · 12 saídas</text>
+<text x="500.0" y="150.0" font-size="10" fill="#666" text-anchor="middle">Wi-Fi para configuração no solo</text>
+<line x1="190.0" y1="113.0" x2="370.0" y2="113.0" stroke="#c00" stroke-width="4"/>
+<text x="280.0" y="105.0" font-size="10" fill="#c00" text-anchor="middle">bateria → placa (14 AWG)</text>
+<path d="M370,165 L30,165 L30,575" fill="none" stroke="#c00" stroke-width="4" />
+<text x="200.0" y="158.0" font-size="10" fill="#c00" text-anchor="middle">saída de potência da placa → 5 ESCs</text>
+<line x1="30.0" y1="225.0" x2="60.0" y2="225.0" stroke="#c00" stroke-width="3"/>
+<rect x="60.0" y="200.0" width="110.0" height="50.0" fill="#fff" stroke="#36c" stroke-width="1.5"/>
+<text x="115.0" y="222.0" font-size="11" fill="#36c" text-anchor="middle">ESC 45 A</text>
+<text x="115.0" y="238.0" font-size="10" fill="#666" text-anchor="middle">DShot300</text>
+<line x1="170.0" y1="215.0" x2="200.0" y2="215.0" stroke="#36c" stroke-width="1.5"/>
+<circle cx="222.0" cy="215.0" r="21.0" fill="#fff" stroke="#36c" stroke-width="2"/>
+<text x="222.0" y="219.0" font-size="11" fill="#36c" text-anchor="middle" font-weight="bold">M1</text>
+<text x="252.0" y="211.0" font-size="11" fill="#36c" text-anchor="start" font-weight="bold">M1 frente-direita</text>
+<text x="252.0" y="225.0" font-size="10" fill="#666" text-anchor="start">anti-horário</text>
+<path d="M400,185 L400,242 L170,242" fill="none" stroke="#36c" stroke-width="1.5" />
+<text x="200.0" y="256.0" font-size="10" fill="#36c" text-anchor="start">S1 · função 33</text>
+<line x1="30.0" y1="307.0" x2="60.0" y2="307.0" stroke="#c00" stroke-width="3"/>
+<rect x="60.0" y="282.0" width="110.0" height="50.0" fill="#fff" stroke="#36c" stroke-width="1.5"/>
+<text x="115.0" y="304.0" font-size="11" fill="#36c" text-anchor="middle">ESC 45 A</text>
+<text x="115.0" y="320.0" font-size="10" fill="#666" text-anchor="middle">DShot300</text>
+<line x1="170.0" y1="297.0" x2="200.0" y2="297.0" stroke="#36c" stroke-width="1.5"/>
+<circle cx="222.0" cy="297.0" r="21.0" fill="#fff" stroke="#36c" stroke-width="2"/>
+<text x="222.0" y="301.0" font-size="11" fill="#36c" text-anchor="middle" font-weight="bold">M2</text>
+<text x="252.0" y="293.0" font-size="11" fill="#36c" text-anchor="start" font-weight="bold">M2 trás-esquerda</text>
+<text x="252.0" y="307.0" font-size="10" fill="#666" text-anchor="start">anti-horário</text>
+<path d="M422,185 L422,324 L170,324" fill="none" stroke="#36c" stroke-width="1.5" />
+<text x="200.0" y="338.0" font-size="10" fill="#36c" text-anchor="start">S2 · função 34</text>
+<line x1="30.0" y1="389.0" x2="60.0" y2="389.0" stroke="#c00" stroke-width="3"/>
+<rect x="60.0" y="364.0" width="110.0" height="50.0" fill="#fff" stroke="#36c" stroke-width="1.5"/>
+<text x="115.0" y="386.0" font-size="11" fill="#36c" text-anchor="middle">ESC 45 A</text>
+<text x="115.0" y="402.0" font-size="10" fill="#666" text-anchor="middle">DShot300</text>
+<line x1="170.0" y1="379.0" x2="200.0" y2="379.0" stroke="#36c" stroke-width="1.5"/>
+<circle cx="222.0" cy="379.0" r="21.0" fill="#fff" stroke="#36c" stroke-width="2"/>
+<text x="222.0" y="383.0" font-size="11" fill="#36c" text-anchor="middle" font-weight="bold">M3</text>
+<text x="252.0" y="375.0" font-size="11" fill="#36c" text-anchor="start" font-weight="bold">M3 frente-esquerda</text>
+<text x="252.0" y="389.0" font-size="10" fill="#666" text-anchor="start">horário</text>
+<path d="M444,185 L444,406 L170,406" fill="none" stroke="#36c" stroke-width="1.5" />
+<text x="200.0" y="420.0" font-size="10" fill="#36c" text-anchor="start">S3 · função 35</text>
+<line x1="30.0" y1="471.0" x2="60.0" y2="471.0" stroke="#c00" stroke-width="3"/>
+<rect x="60.0" y="446.0" width="110.0" height="50.0" fill="#fff" stroke="#36c" stroke-width="1.5"/>
+<text x="115.0" y="468.0" font-size="11" fill="#36c" text-anchor="middle">ESC 45 A</text>
+<text x="115.0" y="484.0" font-size="10" fill="#666" text-anchor="middle">DShot300</text>
+<line x1="170.0" y1="461.0" x2="200.0" y2="461.0" stroke="#36c" stroke-width="1.5"/>
+<circle cx="222.0" cy="461.0" r="21.0" fill="#fff" stroke="#36c" stroke-width="2"/>
+<text x="222.0" y="465.0" font-size="11" fill="#36c" text-anchor="middle" font-weight="bold">M4</text>
+<text x="252.0" y="457.0" font-size="11" fill="#36c" text-anchor="start" font-weight="bold">M4 trás-direita</text>
+<text x="252.0" y="471.0" font-size="10" fill="#666" text-anchor="start">horário</text>
+<path d="M466,185 L466,488 L170,488" fill="none" stroke="#36c" stroke-width="1.5" />
+<text x="200.0" y="502.0" font-size="10" fill="#36c" text-anchor="start">S4 · função 36</text>
+<line x1="30.0" y1="553.0" x2="60.0" y2="553.0" stroke="#c00" stroke-width="3"/>
+<rect x="60.0" y="528.0" width="110.0" height="50.0" fill="#fff" stroke="#c80" stroke-width="1.5"/>
+<text x="115.0" y="550.0" font-size="11" fill="#c80" text-anchor="middle">ESC 40 A</text>
+<text x="115.0" y="566.0" font-size="10" fill="#666" text-anchor="middle">PWM 50 Hz</text>
+<line x1="170.0" y1="543.0" x2="200.0" y2="543.0" stroke="#c80" stroke-width="1.5"/>
+<circle cx="222.0" cy="543.0" r="21.0" fill="#fff" stroke="#c80" stroke-width="2"/>
+<text x="222.0" y="547.0" font-size="11" fill="#c80" text-anchor="middle" font-weight="bold">2216</text>
+<text x="252.0" y="539.0" font-size="11" fill="#c80" text-anchor="start" font-weight="bold">Cruzeiro (nariz)</text>
+<text x="252.0" y="553.0" font-size="10" fill="#666" text-anchor="start">2216 900 KV</text>
+<path d="M488,185 L488,570 L170,570" fill="none" stroke="#36c" stroke-width="1.5" />
+<text x="200.0" y="584.0" font-size="10" fill="#36c" text-anchor="start">S5 · função 70</text>
+<path d="M540,185 L540,218 L720,218" fill="none" stroke="#36c" stroke-width="1.5" />
+<rect x="720.0" y="200.0" width="220.0" height="36.0" fill="#fff" stroke="#c60" stroke-width="1.5"/>
+<text x="830.0" y="222.0" font-size="11" fill="#c60" text-anchor="middle">S6 aileron esquerdo · função 4</text>
+<path d="M560,185 L560,266 L720,266" fill="none" stroke="#36c" stroke-width="1.5" />
+<rect x="720.0" y="248.0" width="220.0" height="36.0" fill="#fff" stroke="#c60" stroke-width="1.5"/>
+<text x="830.0" y="270.0" font-size="11" fill="#c60" text-anchor="middle">S7 aileron direito · função 4</text>
+<path d="M580,185 L580,314 L720,314" fill="none" stroke="#36c" stroke-width="1.5" />
+<rect x="720.0" y="296.0" width="220.0" height="36.0" fill="#fff" stroke="#c60" stroke-width="1.5"/>
+<text x="830.0" y="318.0" font-size="11" fill="#c60" text-anchor="middle">S8 profundor · função 19</text>
+<path d="M600,185 L600,362 L720,362" fill="none" stroke="#36c" stroke-width="1.5" />
+<rect x="720.0" y="344.0" width="220.0" height="36.0" fill="#fff" stroke="#c60" stroke-width="1.5"/>
+<text x="830.0" y="366.0" font-size="11" fill="#c60" text-anchor="middle">S9 leme · função 21</text>
+<line x1="620.0" y1="428.0" x2="720.0" y2="428.0" stroke="#080" stroke-width="1.5"/>
+<rect x="720.0" y="410.0" width="220.0" height="38.0" fill="#eef6ee" stroke="#080" stroke-width="1.5"/>
+<text x="830.0" y="426.0" font-size="11" fill="#080" text-anchor="middle" font-weight="bold">Receptor FS-iA6B</text>
+<text x="830.0" y="441.0" font-size="10" fill="#666" text-anchor="middle">saída iBUS → RX1 (SERIAL1)</text>
+<line x1="620.0" y1="476.0" x2="720.0" y2="476.0" stroke="#080" stroke-width="1.5"/>
+<rect x="720.0" y="458.0" width="220.0" height="38.0" fill="#eef6ee" stroke="#080" stroke-width="1.5"/>
+<text x="830.0" y="474.0" font-size="11" fill="#080" text-anchor="middle" font-weight="bold">GPS BN-880</text>
+<text x="830.0" y="489.0" font-size="10" fill="#666" text-anchor="middle">TX/RX → UART3 (SERIAL3)</text>
+<line x1="620.0" y1="524.0" x2="720.0" y2="524.0" stroke="#080" stroke-width="1.5"/>
+<rect x="720.0" y="506.0" width="220.0" height="38.0" fill="#eef6ee" stroke="#080" stroke-width="1.5"/>
+<text x="830.0" y="522.0" font-size="11" fill="#080" text-anchor="middle" font-weight="bold">Bússola do BN-880</text>
+<text x="830.0" y="537.0" font-size="10" fill="#666" text-anchor="middle">SDA/SCL → I2C</text>
+<line x1="620.0" y1="572.0" x2="720.0" y2="572.0" stroke="#080" stroke-width="1.5"/>
+<rect x="720.0" y="554.0" width="220.0" height="38.0" fill="#eef6ee" stroke="#080" stroke-width="1.5"/>
+<text x="830.0" y="570.0" font-size="11" fill="#080" text-anchor="middle" font-weight="bold">Pitot MS4525DO</text>
+<text x="830.0" y="585.0" font-size="10" fill="#666" text-anchor="middle">SDA/SCL → I2C (mesmo barramento)</text>
+<path d="M620,185 L620,572" fill="none" stroke="#080" stroke-width="1.5" />
+<rect x="40.0" y="610.0" width="900.0" height="62.0" fill="#f6f6f2" stroke="#ccc" stroke-width="1"/>
+<text x="54.0" y="629.0" font-size="12" fill="#222" text-anchor="start" font-weight="bold">Notas</text>
+<text x="54.0" y="648.0" font-size="11" fill="#333" text-anchor="start">Todos os ESCs saem da placa, para o sensor medir a corrente total. Capacitor de 470–1000 µF / 35 V na entrada da bateria.</text>
+<text x="54.0" y="666.0" font-size="11" fill="#333" text-anchor="start">Só o BEC da placa alimenta os servos: retire o fio +5 V (vermelho do meio) do conector do ESC de cruzeiro.</text>
+</svg>

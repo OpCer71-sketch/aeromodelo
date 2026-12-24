@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="sans-serif">
+<title>Perfil KFm-2 — seção da asa</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#36c"/></marker></defs>
+<rect width="900" height="470" fill="#fdfdfa"/>
+<text x="450.0" y="30.0" font-size="20" fill="#222" text-anchor="middle" font-weight="bold">Perfil KFm-2 — seção da asa</text>
+<text x="450.0" y="50.0" font-size="12" fill="#666" text-anchor="middle">escala 1 mm = 2,6 px (altura ampliada 1,5×) · bordo de ataque à esquerda</text>
+<rect x="160.0" y="230.0" width="572.0" height="19.5" fill="#fff8e0" stroke="#a80" stroke-width="2"/>
+<rect x="160.0" y="210.5" width="187.2" height="19.5" fill="#fbe9b0" stroke="#a80" stroke-width="1.5"/>
+<rect x="373.2" y="210.5" width="72.8" height="19.5" fill="#fbe9b0" stroke="#a80" stroke-width="1.5"/>
+<rect x="160.0" y="191.0" width="187.2" height="19.5" fill="#fbe9b0" stroke="#a80" stroke-width="1.5"/>
+<rect x="373.2" y="191.0" width="72.8" height="19.5" fill="#fbe9b0" stroke="#a80" stroke-width="1.5"/>
+<path d="M160.0,191.0 Q136.6,222.2 160.0,249.5" fill="#fbe9b0" stroke="#a80" stroke-width="2" />
+<ellipse cx="360.20000000000005" cy="210.5" rx="13.0" ry="19.5" fill="#bbb" stroke="#333" stroke-width="2"/>
+<ellipse cx="360.20000000000005" cy="210.5" rx="10.4" ry="15.6" fill="#fdfdfa" stroke="#333"/>
+<text x="360.2" y="181.0" font-size="11" fill="#333" text-anchor="middle">tubo Ø10 no vão de 10 mm</text>
+<line x1="615.0" y1="224.0" x2="615.0" y2="255.5" stroke="#36c" stroke-width="2"/>
+<text x="672.2" y="222.0" font-size="11" fill="#36c" text-anchor="middle">aileron 45</text>
+<path d="M451.2,196 Q511.0,196 492.8,218 Q466.8,220 461.6,208" fill="none" stroke="#0a0" stroke-width="1.5" />
+<text x="505.8" y="198.0" font-size="11" fill="#0a0" text-anchor="start">degrau voltado para TRÁS</text>
+<path d="M331.6,271.5 l6,-12 l6,12 Z" fill="#c00" stroke="#c00" stroke-width="1.5" />
+<text x="334.6" y="287.5" font-size="11" fill="#c00" text-anchor="middle" font-weight="bold">CG 66 (30%)</text>
+<line x1="160.0" y1="130.0" x2="446.0" y2="130.0" stroke="#08c" stroke-width="1"/>
+<line x1="160.0" y1="125.0" x2="160.0" y2="135.0" stroke="#08c" stroke-width="1"/>
+<line x1="446.0" y1="125.0" x2="446.0" y2="135.0" stroke="#08c" stroke-width="1"/>
+<text x="303.0" y="125.0" font-size="11" fill="#08c" text-anchor="middle">110 — 2 camadas extras de 5 mm (até 50% da corda)</text>
+<line x1="160.0" y1="160.0" x2="360.2" y2="160.0" stroke="#08c" stroke-width="1"/>
+<line x1="160.0" y1="155.0" x2="160.0" y2="165.0" stroke="#08c" stroke-width="1"/>
+<line x1="360.2" y1="155.0" x2="360.2" y2="165.0" stroke="#08c" stroke-width="1"/>
+<text x="260.1" y="155.0" font-size="11" fill="#08c" text-anchor="middle">77</text>
+<line x1="160.0" y1="330.0" x2="732.0" y2="330.0" stroke="#08c" stroke-width="1"/>
+<line x1="160.0" y1="325.0" x2="160.0" y2="335.0" stroke="#08c" stroke-width="1"/>
+<line x1="732.0" y1="325.0" x2="732.0" y2="335.0" stroke="#08c" stroke-width="1"/>
+<text x="446.0" y="325.0" font-size="11" fill="#08c" text-anchor="middle">corda 220</text>
+<text x="30.0" y="230.0" font-size="13" fill="#0a0" text-anchor="start">ar →</text>
+<rect x="60.0" y="355.0" width="780.0" height="80.0" fill="#f6f6f2" stroke="#ccc" stroke-width="1"/>
+<text x="74.0" y="374.0" font-size="12" fill="#222" text-anchor="start" font-weight="bold">Notas</text>
+<text x="74.0" y="393.0" font-size="11" fill="#333" text-anchor="start">KFm-2: a parte grossa é a da FRENTE. Depois do degrau, a asa segue só com a placa base até o bordo de fuga.</text>
+<text x="74.0" y="411.0" font-size="11" fill="#333" text-anchor="start">Não há canal para cortar: tiras de 72 e 28 mm deixam um vão de 10 mm, onde o tubo encaixa apoiado na placa base.</text>
+<text x="74.0" y="429.0" font-size="11" fill="#333" text-anchor="start">Espessura: 15 mm na frente (6,8% da corda) e 5 mm atrás. Feche o vão por cima com fita filamentosa.</text>
+</svg>

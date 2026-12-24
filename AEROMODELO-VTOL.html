@@ -1,0 +1,1509 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Aeromodelo VTOL — QuadPlane 1,50 m</title><style>
+@page{size:A4;margin:17mm 16mm} *{box-sizing:border-box}
+body{font:10.5pt/1.5 "DejaVu Sans",sans-serif;color:#222;margin:0 auto;max-width:900px}
+h1{font-size:19pt;color:#134;border-bottom:3px solid #134;padding-bottom:4px;break-before:page}
+h2{font-size:13.5pt;color:#245;margin:1.4em 0 .5em;break-after:avoid}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:9.3pt}
+th,td{border:1px solid #bbb;padding:4px 7px;text-align:left;vertical-align:top} th{background:#eaf0f6} tr{break-inside:avoid}
+img{max-width:100%;max-height:225mm;border:1px solid #ccc;display:block;margin:12px auto;break-inside:avoid}
+code{font:9pt "DejaVu Sans Mono",monospace;background:#f2f2f2;padding:1px 3px}
+pre{background:#f6f6f2;border:1px solid #ddd;padding:9px 13px;white-space:pre-wrap;break-inside:avoid} pre code{background:none;padding:0}
+.capa{text-align:center;padding-top:60mm} .capa h1{border:0;font-size:28pt;break-before:auto}
+.aviso{background:#fff6e6;border-left:4px solid #e90;padding:8px 12px;margin:40px auto;max-width:480px;text-align:left}
+.sumario{break-before:page} .sumario a{color:#134;text-decoration:none} li{margin-bottom:3px}
+</style></head><body>
+<div class="capa"><h1>Aeromodelo VTOL</h1><p>QuadPlane de 1,50 m em foamboard, com ArduPilot<br>Dezembro de 2026</p>
+<div class="aviso"><b>Projeto calculado e simulado, ainda não construído nem voado.</b> Siga os testes do capítulo 8 na ordem.</div></div>
+<div class="sumario"><h2>Sumário</h2><ol><li><a href="#c1">Visão geral</a></li><li><a href="#c2">Lista de compras</a></li><li><a href="#c3">Planta e medidas</a></li><li><a href="#c4">Construção passo a passo</a></li><li><a href="#c5">Eletrônica e fiação</a></li><li><a href="#c6">Configuração do ArduPilot</a></li><li><a href="#c7">Missão</a></li><li><a href="#c8">Testes e segurança</a></li><li><a href="#c9">Como o avião se controla</a></li><li><a href="#c10">Simulação e incertezas</a></li></ol></div>
+<h1 id="c1">1. Visão geral</h1>
+<p>Avião de asa alta com 4 motores verticais e 1 motor de tração no nariz. Os verticais
+decolam e pousam; em cruzeiro ficam parados e a asa sustenta o voo. Entre os VTOL, é o tipo mais
+simples de montar: não tem mecanismo de inclinação nem peça impressa.</p>
+<p><img alt="Vista superior" src="ilustracoes/vista-superior.svg" /></p>
+<h2>Números principais</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Envergadura × corda</td>
+<td>1500 × 220 mm (0,33 m²)</td>
+</tr>
+<tr>
+<td>Peso de decolagem</td>
+<td>~2,1 kg (máximo 2,3 kg)</td>
+</tr>
+<tr>
+<td>CG</td>
+<td>66 mm atrás do bordo de ataque (30%); nunca além de 73 mm</td>
+</tr>
+<tr>
+<td>Margem estática</td>
+<td>~13%</td>
+</tr>
+<tr>
+<td>Estol / cruzeiro</td>
+<td>~10,2 / 14 m/s (37 / 50 km/h)</td>
+</tr>
+<tr>
+<td>Pairado</td>
+<td>~590 W, 40 A</td>
+</tr>
+<tr>
+<td>Cruzeiro</td>
+<td>~86 W, 6 A</td>
+</tr>
+<tr>
+<td>Empuxo/peso na vertical</td>
+<td>2,6 com motores 2306 de 2400 KV</td>
+</tr>
+<tr>
+<td>Bateria</td>
+<td>LiPo 4S 5000 mAh ≥30C (74 Wh, ~500 g)</td>
+</tr>
+</tbody>
+</table>
+<p>Calculados por <code>ferramentas/calculos.py</code> e testados no simulador (<code>docs/09</code>). São estimativas até o avião voar.</p>
+<h2>Os 15 km</h2>
+<table>
+<thead>
+<tr>
+<th>Vento</th>
+<th>Tempo</th>
+<th>Energia</th>
+<th>Uso da bateria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 m/s</td>
+<td>20 min</td>
+<td>45 Wh</td>
+<td>61%</td>
+</tr>
+<tr>
+<td>3 m/s</td>
+<td>21 min</td>
+<td>46 Wh</td>
+<td>63%</td>
+</tr>
+<tr>
+<td><strong>5 m/s (limite)</strong></td>
+<td><strong>22 min</strong></td>
+<td><strong>48 Wh</strong></td>
+<td><strong>65%</strong></td>
+</tr>
+<tr>
+<td>8 m/s</td>
+<td>26 min</td>
+<td>55 Wh</td>
+<td>74%</td>
+</tr>
+</tbody>
+</table>
+<p>O tempo inclui 2 minutos de pairado e transições. Esses minutos gastam 40% da energia:
+subir e descer sem demora economiza mais do que voar devagar.</p>
+<h2>Regras de voo no Brasil</h2>
+<p>Conferido nos textos oficiais em 24/12/2026. Confirme antes de voar, porque as regras mudaram neste ano.</p>
+<p><strong>ANAC — <a href="https://pergamum.anac.gov.br/pergamum/vinculos/RA2026-0806.pdf">Resolução 806/2026</a></strong> (aeromodelos: uso só recreativo)</p>
+<ul>
+<li>Acima de 250 g, <strong>cadastre no <a href="https://www.gov.br/anac/pt-br/assuntos/regulados/aviacao-geral/drones/novo-sisant">SISANT</a></strong> e escreva o número no avião. Vale 24 meses.</li>
+<li>Fique a <strong>30 m ou mais</strong> de quem não participa do voo, sempre com o avião à vista.</li>
+<li>O piloto precisa poder intervir em qualquer fase do voo e ficar no comando o tempo todo.</li>
+<li><strong>Não exige seguro nem prova teórica.</strong> Essas exigências são do <a href="https://pergamum.anac.gov.br/pergamum/vinculos/RBAC100EMD00.pdf">RBAC 100</a>,
+  que não se aplica a aeromodelo recreativo à vista, até 120 m. Usar o avião para trabalho muda tudo.</li>
+<li>Menor de 18 anos voa acompanhado de piloto adulto.</li>
+</ul>
+<p><strong>DECEA — <a href="https://www.gov.br/defesa/pt-br/assuntos/aerolevantamento/arquivos/2026/ica-100-40-publicada-port-2094-dnor8-18-03-2026-bca-058-30-03-2026.pdf">ICA 100-40</a></strong> (em vigor desde 01/07/2026)</p>
+<ul>
+<li>Voo recreativo até <strong>60 m de altura</strong> e <strong>300 m de distância horizontal</strong>. É mais restrito que a ANAC, e é o que vale.</li>
+<li>Peça acesso pelo SARPAS, exceto em espaço aéreo destinado à recreação.</li>
+<li>Aeronave autônoma, que não permite intervenção do piloto, é proibida. Este projeto segue uma rota sozinho,
+  mas o piloto assume a qualquer momento pelo rádio. A página de aeromodelismo da ANAC ainda diz que
+  "é vedada a operação autônoma"; por isso, nunca voe sem o rádio na mão.</li>
+</ul>
+<p><strong>Anatel:</strong> rádio, receptor e módulos sem fio precisam de homologação.</p>
+<p>Voar 7,5 km em linha reta é voo além da linha de visada: exige categoria específica, outro rádio e outro
+nível de projeto. Está fora do escopo.</p><h1 id="c2">2. Lista de compras</h1>
+<p>Preços vistos em anúncios brasileiros em <strong>dezembro de 2026</strong>. Os marcados com * são estimativas, sem anúncio
+conferido. Preço de anúncio muda toda semana: use como ordem de grandeza.</p>
+<h2>Eletrônica de voo</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Buscar por</th>
+<th>Qtde</th>
+<th>Preço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controladora</td>
+<td><code>"SpeedyBee F405 WING Mini"</code></td>
+<td>1</td>
+<td>R$ 370</td>
+</tr>
+<tr>
+<td>GPS + bússola</td>
+<td><code>"BN-880 GPS compass"</code> (a bússola é obrigatória)</td>
+<td>1</td>
+<td>R$ 130</td>
+</tr>
+<tr>
+<td>Rádio + receptor</td>
+<td><code>"FlySky FS-i6X FS-iA6B"</code></td>
+<td>1</td>
+<td>R$ 500</td>
+</tr>
+<tr>
+<td>Pitot</td>
+<td><code>"MS4525DO airspeed sensor"</code>, com tubo (recomendado)</td>
+<td>1</td>
+<td>R$ 280</td>
+</tr>
+<tr>
+<td>Cartão microSD</td>
+<td>8–32 GB, para os logs</td>
+<td>1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Sem pitot, o ArduPilot estima a velocidade. No simulador o avião completou a missão mesmo assim,
+mas voou cerca de 2 m/s mais rápido que o pedido. O pitot dá mais margem contra o estol.</p>
+<h2>Motores, ESCs e hélices</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Especificação</th>
+<th>Qtde</th>
+<th>Preço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motor vertical</td>
+<td><strong>2306, 2300–2400 KV</strong>, ~30 g (ex.: Emax ECO II 2306 2400KV)</td>
+<td>4</td>
+<td>R$ 500</td>
+</tr>
+<tr>
+<td>Motor de cruzeiro</td>
+<td>2216 900 KV</td>
+<td>1</td>
+<td>R$ 170</td>
+</tr>
+<tr>
+<td>ESC vertical</td>
+<td><strong>45 A</strong> BLHeli_S 4S com DShot, individual</td>
+<td>4</td>
+<td>R$ 400*</td>
+</tr>
+<tr>
+<td>ESC de cruzeiro</td>
+<td>40 A 4S</td>
+<td>1</td>
+<td>R$ 100</td>
+</tr>
+<tr>
+<td>Hélice vertical</td>
+<td>6×3,5 ou 6×4, metade de cada sentido + reservas</td>
+<td>8</td>
+<td>R$ 60*</td>
+</tr>
+<tr>
+<td>Hélice de cruzeiro</td>
+<td>9×6E</td>
+<td>3</td>
+<td>R$ 60*</td>
+</tr>
+<tr>
+<td>Servo</td>
+<td>MG90S (engrenagem metálica)</td>
+<td>4</td>
+<td>R$ 100</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Atenção ao KV.</strong> Motores de 1700–1950 KV são feitos para bateria 6S. Em 4S falta empuxo, e no simulador
+o avião não segurou a descida. Dados medidos com bateria 4S:</p>
+<table>
+<thead>
+<tr>
+<th>Motor e hélice</th>
+<th>Empuxo máximo</th>
+<th>Corrente</th>
+<th>Empuxo/peso do avião</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2206 2000 KV + 6045</td>
+<td>845 g</td>
+<td>21 A</td>
+<td>1,6</td>
+</tr>
+<tr>
+<td><strong>2306 2400 KV + 6×3,5</strong></td>
+<td><strong>1460 g</strong></td>
+<td><strong>37 A</strong></td>
+<td><strong>2,7</strong></td>
+</tr>
+<tr>
+<td>2306 2400 KV + 6×4</td>
+<td>1595 g</td>
+<td>41 A</td>
+<td>3,0</td>
+</tr>
+</tbody>
+</table>
+<p>No pairado cada motor faz só ~575 g, com cerca de 10 A.
+Fontes: <a href="https://www.miniquadtestbench.com/assets/components/motordata/motorinfo.php?uid=259">2306 2400 KV</a>,
+<a href="https://oscarliang.com/fpvmodel-mc2206-2000kv-motors/">2206 2000 KV</a>.</p>
+<p>Não use o A2212 1400 KV no cruzeiro: com hélice de 9" em 4S ele trabalha sobrecarregado.</p>
+<h2>Energia</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Especificação</th>
+<th>Qtde</th>
+<th>Preço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bateria</td>
+<td>LiPo 4S 5000 mAh, <strong>30C ou mais</strong>, até 520 g, XT60</td>
+<td>1</td>
+<td>R$ 400</td>
+</tr>
+<tr>
+<td>Carregador</td>
+<td>iMAX B6 80 W, com balanceador, + fonte</td>
+<td>1</td>
+<td>R$ 250</td>
+</tr>
+<tr>
+<td>Alarme de tensão</td>
+<td><code>"buzzer lipo 2-4S"</code></td>
+<td>1</td>
+<td>R$ 20*</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Alternativa:</strong> pack 4S2P de células de alta descarga (ex.: Molicel P28A, 25 A), <strong>sem BMS</strong> que
+corte a saída. Não use pack comum de 3.400–3.500 mAh por célula: aguenta 8–10 A por
+célula e o pairado pede ~20 A.</p>
+<h2>Estrutura</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Especificação</th>
+<th>Qtde</th>
+<th>Preço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foamboard 5 mm</td>
+<td>96 × 66 cm ou maior, até 600 g/m²</td>
+<td>3</td>
+<td>R$ 120*</td>
+</tr>
+<tr>
+<td>Tubo de carbono</td>
+<td>Ø10×8 mm: 1,5 m inteiro, ou 2 de 1 m para emendar</td>
+<td>1</td>
+<td>R$ 320</td>
+</tr>
+<tr>
+<td>Tubo quadrado de alumínio</td>
+<td>12,7 × 12,7 × 1 mm (½"), 540 mm</td>
+<td>2</td>
+<td>R$ 40*</td>
+</tr>
+<tr>
+<td>Barra chata de alumínio</td>
+<td>15 × 2 mm, 460 mm (trem)</td>
+<td>2</td>
+<td>R$ 25*</td>
+</tr>
+<tr>
+<td>Compensado 3 mm</td>
+<td>30 × 30 cm</td>
+<td>1</td>
+<td>R$ 30*</td>
+</tr>
+<tr>
+<td>Vareta de madeira</td>
+<td>Ø8 mm, 300 mm (patins)</td>
+<td>2</td>
+<td>R$ 10*</td>
+</tr>
+<tr>
+<td>Comandos</td>
+<td>kit de horns, clevis e vareta de aço 1,5 mm</td>
+<td>1</td>
+<td>R$ 55*</td>
+</tr>
+<tr>
+<td>Parafusos</td>
+<td>M3×8 cabeça chata, M3×20, <strong>M3×40</strong>, porcas autotravantes, arruelas largas; 2 M4×40 de náilon</td>
+<td>kit</td>
+<td>R$ 40*</td>
+</tr>
+<tr>
+<td>Colas</td>
+<td>quente, CA média, epóxi 5 min</td>
+<td>—</td>
+<td>R$ 80*</td>
+</tr>
+<tr>
+<td>Fita filamentosa e fita de empacotamento</td>
+<td></td>
+<td>—</td>
+<td>R$ 30*</td>
+</tr>
+<tr>
+<td>Velcro, cinta de bateria, ímãs 8×2 mm</td>
+<td></td>
+<td>—</td>
+<td>R$ 40*</td>
+</tr>
+</tbody>
+</table>
+<p>Emenda do tubo: corte 2 × 750 mm e una com um bastão de carbono Ø8 mm de 200 mm, colado com epóxi.</p>
+<h2>Elétrica</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Preço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fio silicone 14 AWG (bateria), 18 AWG (ESCs), 26 AWG (sinais)</td>
+<td>R$ 35*</td>
+</tr>
+<tr>
+<td>Conectores XT60 e de servo; capacitor 1000 µF 35 V</td>
+<td>R$ 35*</td>
+</tr>
+<tr>
+<td>Termorretrátil e espuma dupla face</td>
+<td>R$ 25*</td>
+</tr>
+</tbody>
+</table>
+<h2>Totais</h2>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completo</td>
+<td><strong>~R$ 4.225</strong></td>
+</tr>
+<tr>
+<td>Sem o pitot</td>
+<td>~R$ 3.945</td>
+</tr>
+<tr>
+<td>Já tendo rádio e carregador</td>
+<td>~R$ 3.475</td>
+</tr>
+</tbody>
+</table>
+<p>Comprar no exterior sai mais barato, mas some imposto e prazo. O rádio pode ser usado.
+Não economize na placa, no GPS, na bateria nem nos parafusos das barras.</p><h1 id="c3">3. Planta e medidas</h1>
+<p>Medidas em mm. <strong>BA</strong> é o bordo de ataque (frente da asa); <strong>BF</strong>, o bordo de fuga.</p>
+<h2>Asa</h2>
+<p><img alt="Perfil KFm-2" src="ilustracoes/perfil-kfm2.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Envergadura × corda</td>
+<td>1500 × 220, reta (sem diedro)</td>
+</tr>
+<tr>
+<td>Placa base</td>
+<td>2 × (750 × 220), 5 mm</td>
+</tr>
+<tr>
+<td>Parte grossa</td>
+<td>2 camadas de 5 mm, do BA até 110 mm (50% da corda)</td>
+</tr>
+<tr>
+<td>Tiras da parte grossa, por meia-asa</td>
+<td>2 de 750 × 72 e 2 de 750 × 28</td>
+</tr>
+<tr>
+<td>Longarina</td>
+<td>tubo Ø10×8, centro a 77 mm do BA, no vão entre as tiras</td>
+</tr>
+<tr>
+<td>Aileron</td>
+<td>400 × 45, de 320 a 720 mm do centro</td>
+</tr>
+<tr>
+<td>Servo do aileron</td>
+<td>a 500 mm do centro</td>
+</tr>
+</tbody>
+</table>
+<h2>Fuselagem</h2>
+<p><img alt="Fuselagem" src="ilustracoes/fuselagem.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seção</td>
+<td>90 × 90 por fora</td>
+</tr>
+<tr>
+<td>Comprimento</td>
+<td>960; atrás da asa afina para 50 de altura</td>
+</tr>
+<tr>
+<td>Firewall</td>
+<td>90 × 90, compensado 6 mm (2 × 3)</td>
+</tr>
+<tr>
+<td>BA da asa</td>
+<td>200 mm atrás do firewall</td>
+</tr>
+<tr>
+<td>Tampa do nariz</td>
+<td>165 × 90, com ímãs</td>
+</tr>
+<tr>
+<td>Bateria</td>
+<td>centro a ~165 mm do firewall (ajuste pelo CG)</td>
+</tr>
+<tr>
+<td>Trem de pouso</td>
+<td>altura 110, bitola 300</td>
+</tr>
+</tbody>
+</table>
+<h2>Cauda</h2>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estabilizador</td>
+<td>500 × 140, rente ao fim da fuselagem</td>
+</tr>
+<tr>
+<td>Profundor</td>
+<td>56 mm de corda</td>
+</tr>
+<tr>
+<td>Deriva</td>
+<td>200 de altura × 140</td>
+</tr>
+<tr>
+<td>Leme</td>
+<td>56 mm de corda</td>
+</tr>
+<tr>
+<td>Braço de cauda</td>
+<td>589 mm (CG até 25% do estabilizador)</td>
+</tr>
+</tbody>
+</table>
+<h2>Barras e motores verticais</h2>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barra</td>
+<td>tubo quadrado de alumínio 12,7 × 12,7 × 1, com 540 mm</td>
+</tr>
+<tr>
+<td>Posição</td>
+<td>±280 mm do centro, sobre a asa</td>
+</tr>
+<tr>
+<td>Motor dianteiro</td>
+<td>174 mm à frente do BA</td>
+</tr>
+<tr>
+<td>Motor traseiro</td>
+<td>86 mm atrás do BF</td>
+</tr>
+<tr>
+<td>Entre motores</td>
+<td>480 mm no comprimento, 560 mm na largura</td>
+</tr>
+<tr>
+<td>Fixação à asa</td>
+<td>3 parafusos M3×40 por barra: a 62, 92 e 160 mm do BA</td>
+</tr>
+<tr>
+<td>Base do motor</td>
+<td>compensado 40 × 40 × 6, com 2 parafusos M3 atravessando o tubo</td>
+</tr>
+<tr>
+<td>Inclinação dos motores</td>
+<td><strong>3° para fora</strong>: calço de 2 mm sob a borda da base voltada para a fuselagem</td>
+</tr>
+</tbody>
+</table>
+<p>Os motores ficam a 240 mm do CG para os dois lados, e assim dividem o peso igualmente.
+Os dois primeiros parafusos abraçam a longarina. <strong>Não fure o tubo de carbono.</strong>
+A inclinação dos motores dá força para girar o nariz no pairado. Sem ela, o avião rodopiou no simulador.
+Ela só vale com <code>Q_FRAME_TYPE</code> = 1; para dentro, teria o efeito contrário.
+No parafuso traseiro, ponha um calço de 10 mm entre a barra e a parte fina da asa.</p>
+<h2>Plano de corte</h2>
+<p><img alt="Plano de corte" src="ilustracoes/plano-de-corte.svg" /></p>
+<h2>Peso e CG</h2>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asa, com longarina</td>
+<td>398 g</td>
+</tr>
+<tr>
+<td>Fuselagem, cauda, reforços</td>
+<td>268 g</td>
+</tr>
+<tr>
+<td>Barras, suportes, trem</td>
+<td>291 g</td>
+</tr>
+<tr>
+<td>Motores, hélices e ESCs</td>
+<td>307 g</td>
+</tr>
+<tr>
+<td>Placa, sensores, servos, fiação</td>
+<td>263 g</td>
+</tr>
+<tr>
+<td>Cola, fita, tampa</td>
+<td>100 g</td>
+</tr>
+<tr>
+<td>Bateria</td>
+<td>500 g</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>~2.130 g</strong></td>
+</tr>
+</tbody>
+</table>
+<p>O CG fica a <strong>66 mm do BA</strong> com a bateria instalada. Ajuste movendo a bateria, sem usar lastro.</p>
+<h2>Comandos</h2>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Curso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ailerons</td>
+<td>±25°</td>
+</tr>
+<tr>
+<td>Profundor</td>
+<td>±20°</td>
+</tr>
+<tr>
+<td>Leme</td>
+<td>±25°</td>
+</tr>
+</tbody>
+</table><h1 id="c4">4. Construção passo a passo</h1>
+<p><strong>Ferramentas:</strong> estilete novo, régua de metal de 1 m, esquadro, nível, furadeira com brocas de
+3 e 4 mm, arco de serra, lixa, pistola de cola quente, balança de cozinha.</p>
+<p><strong>Tempo:</strong> cerca de 3 fins de semana.</p>
+<p>Antes de cortar, pese uma placa de foamboard e divida pela área. O projeto usa 500 g/m²; as placas à venda
+vão de 300 a 675. Até 600 g/m² o avião fica em ~2,25 kg e segue dentro do limite. Acima disso, troque de placa.</p>
+<h2>1. Asa</h2>
+<ol>
+<li>Corte as 2 placas base (750 × 220) em passadas leves de estilete.</li>
+<li>Trace linhas a 72, 82 e 110 mm do BA.</li>
+<li>Cole as tiras de 72 mm do BA até a primeira linha, em duas camadas.</li>
+<li>Cole as tiras de 28 mm entre 82 e 110 mm, em duas camadas. Sobra um vão de 10 mm.</li>
+<li>Una as meias-asas sobre uma mesa plana, com fita filamentosa por baixo.</li>
+<li>Cole o tubo de carbono no vão com epóxi. Feche por cima com fita filamentosa.</li>
+<li>Cole o reforço central de 300 × 220 por baixo, com as fibras do papel no sentido da envergadura.</li>
+<li>Arredonde o BA com lixa e cubra com fita de empacotamento.</li>
+<li>Recorte os ailerons (de 320 a 720 mm do centro, 45 mm de corda). Chanfre a dobra a 45° e
+   ponha fita dos dois lados.</li>
+</ol>
+<p><strong>Confira:</strong> a asa apoiada na mesa não pode ter torção. Torção causa rolagem para um lado.</p>
+<h2>2. Barras dos motores verticais</h2>
+<p>É a etapa mais importante. Faça antes de fechar a fuselagem.</p>
+<ol>
+<li>Corte os 2 tubos quadrados com 540 mm. Marque o centro: ele fica a <strong>66 mm do BA</strong>.</li>
+<li>Marque os motores a 240 mm do centro, para cada lado.</li>
+<li>Fure barra, asa e placa de compensado juntas, a 62, 92 e 160 mm do BA.</li>
+<li>Ponha o calço de 10 mm sob a barra no furo de 160 mm.</li>
+<li>Aperte com M3×40, arruela larga e porca autotravante, com o compensado por baixo da asa.
+   Pare quando a espuma começar a ceder.</li>
+<li>Fixe os motores nas bases de compensado com M3×8 de cabeça chata, <strong>embutida</strong> embaixo,
+   para a base assentar no tubo. Confira que o parafuso não toca o enrolamento.</li>
+<li>Ponha um calço de <strong>2 mm sob a borda interna</strong> de cada base (lado da fuselagem). Os quatro motores
+   ficam inclinados 3° <strong>para fora</strong>, no sentido da ponta da asa.</li>
+<li>Prenda cada base ao tubo com 2 parafusos M3×20 atravessados e trava-rosca.</li>
+</ol>
+<p><strong>Confira:</strong> com a asa nivelada, meça a distância da mesa às pontas de cada hélice.</p>
+<ul>
+<li>Hélice atravessada (de lado a lado): a ponta de dentro fica <strong>8 mm mais alta</strong> que a de fora, igual nos quatro motores.</li>
+<li>Hélice no sentido do voo: as duas pontas na mesma altura.</li>
+<li>Tolerância: 2 mm. Cada 3 mm de erro é cerca de 1°.</li>
+</ul>
+<h2>3. Fuselagem</h2>
+<ol>
+<li>Corte 2 laterais, fundo e topo (960 × 90). Afine as laterais de 90 para 50 mm entre 430 e 960 mm.</li>
+<li>O fundo e o topo ficam entre as laterais: apare a largura para 80 mm.</li>
+<li>Cole os 6 quadros internos: na bateria, nos dois arcos do trem, no BA e no BF da asa e a 650 mm.
+   Recorte o centro deles para passar bateria e fios.</li>
+<li>Cole o firewall com epóxi e cantoneiras. Dê 2° de inclinação para baixo ao motor.</li>
+<li>Recorte a tampa do nariz (25 a 190 mm do firewall) e ponha os ímãs.</li>
+<li>Reforce com compensado os dois pontos dos parafusos M4 da asa.</li>
+<li>Instale a bandeja da bateria com velcro e cinta, com espaço para deslizar 30 mm.</li>
+</ol>
+<h2>4. Trem de pouso</h2>
+<ol>
+<li>Dobre as duas tiras de 15 × 2 × 460 em arco: 90 mm retos no centro, pernas abertas até 300 mm de
+   bitola, com 110 mm de altura.</li>
+<li>Parafuse sob os quadros a 146 e 386 mm do firewall, com compensado por dentro.</li>
+<li>Una os pés de cada lado com vareta de Ø8 mm.</li>
+</ol>
+<p><strong>Confira:</strong> a hélice de 9" deve ficar a cerca de 40 mm do chão.</p>
+<h2>5. Cauda</h2>
+<ol>
+<li>Recorte profundor e leme (56 mm de corda) com dobradiça de fita dos dois lados.</li>
+<li>Cole o estabilizador paralelo à asa e a deriva a 90° dele.</li>
+<li>Meça da ponta da asa à ponta do estabilizador nos dois lados: deve dar igual.</li>
+<li>Instale os servos a ~480 mm do firewall. Guie as varetas em tubos, a cada 15 cm, para não flambarem.</li>
+</ol>
+<h2>6. Eletrônica</h2>
+<ol>
+<li>Fixe os ESCs verticais sob a asa, ao lado das barras, expostos ao ar.</li>
+<li>Ponha a placa no CG, sobre espuma, com a seta para a frente.</li>
+<li>Monte o GPS no mastro de 80 mm atrás da asa, longe dos fios de potência.</li>
+<li>Ponha o pitot em uma meia-asa, fora do sopro das hélices, com o tubo 40 mm à frente do BA.</li>
+<li>Siga <code>docs/04</code> para a fiação.</li>
+</ol>
+<h2>7. Conferência final</h2>
+<ul>
+<li>☐ CG a 66 mm do BA, com bateria</li>
+<li>☐ Peso até 2,3 kg</li>
+<li>☐ Equilíbrio lateral: apoiado pelo eixo, não cai para um lado</li>
+<li>☐ Parafusos das barras com porca autotravante</li>
+<li>☐ Comandos sem folga</li>
+<li>☐ Nada solto que alcance uma hélice</li>
+</ul><h1 id="c5">5. Eletrônica e fiação</h1>
+<p><img alt="Fiação" src="ilustracoes/fiacao.svg" /></p>
+<h2>Motores verticais</h2>
+<p>Vista de cima, nariz para cima:</p>
+<pre><code>   M3 horário          M1 anti-horário
+        \      nariz      /
+         \               /
+         /               \
+        /      cauda      \
+   M2 anti-horário     M4 horário
+</code></pre>
+<p>Esta ordem é a do ArduPilot para <code>Q_FRAME_TYPE</code> = 1 (X). <strong>Se trocar dois motores, o avião
+capota na decolagem.</strong> Se um motor girar ao contrário, inverta 2 dos 3 fios dele, ou use o BLHeli.</p>
+<p>Cada hélice precisa ser do sentido do seu motor, com o lado escrito para cima.</p>
+<h2>Saídas</h2>
+<table>
+<thead>
+<tr>
+<th>Saída</th>
+<th>Função</th>
+<th>Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>33 (Motor 1)</td>
+<td>ESC frente-direita</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>34 (Motor 2)</td>
+<td>ESC trás-esquerda</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>35 (Motor 3)</td>
+<td>ESC frente-esquerda</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>36 (Motor 4)</td>
+<td>ESC trás-direita</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>70 (acelerador)</td>
+<td>ESC de cruzeiro</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>4 (aileron)</td>
+<td>servo esquerdo</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>4 (aileron)</td>
+<td>servo direito</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>19 (profundor)</td>
+<td>servo do profundor</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>21 (leme)</td>
+<td>servo do leme</td>
+</tr>
+</tbody>
+</table>
+<p>As saídas funcionam em grupos: S1–S2, S3–S4, S5–S7 e S8–S10. Cada grupo usa um só protocolo.
+Por isso S1–S4 usam DShot, e o ESC de cruzeiro, no grupo dos ailerons, usa <strong>PWM comum</strong>.
+Não ponha DShot na S5: os servos S6 e S7 parariam de funcionar.</p>
+<h2>Sinais</h2>
+<table>
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Receptor FS-iA6B</td>
+<td>saída iBUS no RX1 (<code>SERIAL1_PROTOCOL</code> = 23)</td>
+</tr>
+<tr>
+<td>GPS BN-880</td>
+<td>UART3; o TX de um vai no RX do outro</td>
+</tr>
+<tr>
+<td>Bússola do BN-880 e pitot</td>
+<td>mesmo barramento I2C (SDA/SCL)</td>
+</tr>
+<tr>
+<td>Configuração no solo</td>
+<td>USB ou Wi-Fi da placa</td>
+</tr>
+</tbody>
+</table>
+<p>O Wi-Fi alcança poucas dezenas de metros. Serve para configurar, não para acompanhar o voo.</p>
+<h2>Potência</h2>
+<ul>
+<li>Bateria na entrada da placa; todos os ESCs na saída da placa. Assim o sensor mede tudo.</li>
+<li>O pairado usa ~40 A. A placa aguenta 90 A contínuos e o ArduPilot limita o total a 75 A.</li>
+<li>Solde o capacitor (1000 µF, 35 V) junto à entrada da bateria.</li>
+<li>Os servos usam o BEC da placa, em 5 V. <strong>Retire o fio +5 V do conector do ESC de cruzeiro.</strong></li>
+</ul>
+<h2>Antes de ligar</h2>
+<ul>
+<li>☐ Hélices <strong>fora</strong></li>
+<li>☐ Sem curto entre + e − (multímetro)</li>
+<li>☐ Polaridade do XT60 conferida</li>
+<li>☐ Fio +5 V do ESC de cruzeiro isolado</li>
+<li>☐ Primeira ligação com limitador de corrente ("smoke stopper")</li>
+</ul><h1 id="c6">6. Configuração do ArduPilot</h1>
+<p>Para <strong>ArduPlane 4.7</strong>. Em versões anteriores vários parâmetros têm outro nome ou unidade; atualize a placa.</p>
+<h2>Instalação</h2>
+<ol>
+<li>Tire as hélices.</li>
+<li>No Mission Planner, instale o ArduPlane com o alvo <strong>SpeedyBeeF405WING</strong> (vale também para a Mini).</li>
+<li>Carregue <code>ardupilot/quadplane.param</code>, reinicie e <strong>carregue de novo</strong>. Os parâmetros <code>Q_*</code> só
+   aparecem depois de <code>Q_ENABLE</code> = 1.</li>
+<li>Compare com o arquivo e confirme que nenhum foi recusado.</li>
+</ol>
+<h2>Calibrações</h2>
+<table>
+<thead>
+<tr>
+<th>O quê</th>
+<th>Como</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acelerômetro</td>
+<td>6 posições. No nível, deixe as <strong>barras dos motores</strong> na horizontal</td>
+</tr>
+<tr>
+<td>Bússola</td>
+<td>ao ar livre, longe de metal; depois do primeiro pairado, refine com o MAGFit a partir do log</td>
+</tr>
+<tr>
+<td>Rádio</td>
+<td>todos os canais, ordem AETR</td>
+</tr>
+<tr>
+<td>Tensão e corrente</td>
+<td>compare com multímetro e com o carregador</td>
+</tr>
+<tr>
+<td>Pitot</td>
+<td>cubra o tubo ao ligar; soprando, a leitura deve subir</td>
+</tr>
+<tr>
+<td>ESC de cruzeiro</td>
+<td>calibração normal de curso</td>
+</tr>
+</tbody>
+</table>
+<p>Com <code>PTCH_TRIM_DEG</code> = 4, o avião cruza com o nariz 4° acima da posição de pairado, porque a asa reta precisa
+desse ângulo para sustentar. Ajuste depois dos primeiros voos.</p>
+<h2>Failsafe do rádio</h2>
+<p>O FlySky não avisa a placa quando perde o sinal. Configure assim:</p>
+<ol>
+<li>No FS-i6X, ajuste o failsafe do canal 3 para um valor abaixo do mínimo normal (menos de 950 µs).</li>
+<li>Confirme que o acelerador no mínimo, em uso normal, fica <strong>acima</strong> de 980 µs.</li>
+<li>Desligue o rádio: o Mission Planner deve mostrar failsafe, e após 5 s o modo deve mudar.</li>
+</ol>
+<p>Não use a opção "manter última posição" (HOLD): a placa não perceberia a perda.</p>
+<h2>Parâmetros importantes</h2>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Valor</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Q_FRAME_TYPE</code></td>
+<td>1</td>
+<td>X, com a ordem de motores de <code>docs/04</code></td>
+</tr>
+<tr>
+<td><code>Q_M_PWM_TYPE</code></td>
+<td>5</td>
+<td>DShot300 nos motores verticais</td>
+</tr>
+<tr>
+<td><code>Q_M_HOVER_LEARN</code></td>
+<td>2</td>
+<td>aprende sozinho o acelerador de pairado</td>
+</tr>
+<tr>
+<td><code>Q_M_BAT_CURR_MAX</code></td>
+<td>75</td>
+<td>limita a corrente total</td>
+</tr>
+<tr>
+<td><code>Q_ASSIST_SPEED</code></td>
+<td>7</td>
+<td>abaixo disso, os motores verticais socorrem a asa; com o pitot validado, use 11</td>
+</tr>
+<tr>
+<td><code>Q_ASSIST_ALT</code></td>
+<td>25</td>
+<td>socorro também se o avião descer abaixo de 25 m em voo de asa</td>
+</tr>
+<tr>
+<td><code>Q_WVANE_ENABLE</code></td>
+<td>1</td>
+<td>aponta o nariz para o vento no pairado</td>
+</tr>
+<tr>
+<td><code>Q_TRANS_DECEL</code></td>
+<td>1,5</td>
+<td>começa a frear antes, para não passar do ponto de pouso</td>
+</tr>
+<tr>
+<td><code>AIRSPEED_MIN</code> / <code>CRUISE</code></td>
+<td>12 / 14</td>
+<td>m/s; o estol é ~10,2</td>
+</tr>
+<tr>
+<td><code>ARSPD_USE</code></td>
+<td>0</td>
+<td>passe para 1 quando a leitura bater com o GPS em voltas sem vento</td>
+</tr>
+<tr>
+<td><code>Q_RTL_MODE</code></td>
+<td>1</td>
+<td>volta voando e pousa na vertical</td>
+</tr>
+<tr>
+<td><code>FENCE_RADIUS</code> / <code>FENCE_ALT_MAX</code></td>
+<td>280 / 58</td>
+<td>dentro dos limites recreativos</td>
+</tr>
+<tr>
+<td><code>BATT_FS_LOW_ACT</code></td>
+<td>1</td>
+<td>bateria com 25%: volta para casa</td>
+</tr>
+<tr>
+<td><code>BATT_FS_CRT_ACT</code></td>
+<td>4</td>
+<td>bateria com 15%: pousa onde estiver</td>
+</tr>
+</tbody>
+</table>
+<h2>Modos de voo</h2>
+<p>Chave de 3 posições no canal 5. Troque conforme a fase de teste (<code>docs/07</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Posição 1 (<code>FLTMODE1</code>)</th>
+<th>Posição 2 (<code>FLTMODE4</code>)</th>
+<th>Posição 3 (<code>FLTMODE6</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 e 2 — pairado (padrão do arquivo)</td>
+<td>QSTABILIZE (17)</td>
+<td>QHOVER (18)</td>
+<td>QLAND (20)</td>
+</tr>
+<tr>
+<td>3 e 4 — transições</td>
+<td>QLOITER (19)</td>
+<td>FBWA (5)</td>
+<td>RTL (11)</td>
+</tr>
+<tr>
+<td>5 e 6 — missão</td>
+<td>QLOITER (19)</td>
+<td>RTL (11)</td>
+<td>AUTO (10)</td>
+</tr>
+</tbody>
+</table>
+<p>O canal 7 arma e <strong>corta todos os motores</strong> (<code>RC7_OPTION</code> = 165). Use uma chave difícil de esbarrar: em voo, o corte derruba o avião.</p>
+<h2>Em bancada, sem hélices</h2>
+<ol>
+<li><strong>Motor Test:</strong> o Mission Planner gira em ordem horária, começando pela frente-direita. A → M1, B → M4, C → M2, D → M3.</li>
+<li>Confira o sentido de giro de cada um.</li>
+<li>Em FBWA, incline o avião para a direita: o aileron direito deve <strong>descer</strong> e o esquerdo, subir.</li>
+<li>Baixe o nariz: o profundor deve <strong>subir</strong>.</li>
+<li>Teste o failsafe e o corte dos motores.</li>
+</ol>
+<h2>Referências</h2>
+<ul>
+<li><a href="https://ardupilot.org/plane/docs/quadplane-frame-setup.html">Montagem de QuadPlane</a></li>
+<li><a href="https://ardupilot.org/plane/docs/quadplane-tips.html">Dicas: X ou H, alinhamento, bateria</a></li>
+<li><a href="https://ardupilot.org/plane/docs/common-speedybeef405wing.html">Placa SpeedyBee F405 WING / Mini</a></li>
+<li><a href="https://ardupilot.org/plane/docs/parameters.html">Lista de parâmetros</a></li>
+</ul><h1 id="c7">7. Missão</h1>
+<p><img alt="Missão" src="ilustracoes/missao-perfil.svg" /></p>
+<p>O avião decola na vertical, faz 12 voltas de 200 m de raio ao redor do piloto e pousa no mesmo ponto.
+São 15,1 km sem sair de vista. A curva é suave: cerca de 6° de inclinação.</p>
+<h2>Gerar o arquivo</h2>
+<p>Use a latitude e a longitude do ponto de decolagem:</p>
+<pre><code>python3 ferramentas/gerar_missao.py -o teste.waypoints --voltas 1 --raio 150 -- LAT LON
+python3 ferramentas/gerar_missao.py -o 15km.waypoints -- LAT LON
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Comando</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>NAV_VTOL_TAKEOFF</td>
+<td>sobe a 30 m</td>
+</tr>
+<tr>
+<td>2</td>
+<td>DO_CHANGE_SPEED</td>
+<td>14 m/s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>NAV_LOITER_TURNS</td>
+<td>12 voltas, raio 200 m, altura 45 m</td>
+</tr>
+<tr>
+<td>4</td>
+<td>NAV_VTOL_LAND</td>
+<td>pousa na decolagem</td>
+</tr>
+</tbody>
+</table>
+<p>Abra no Mission Planner e confira no mapa antes de ir a campo. Esta missão já foi voada no simulador (<code>docs/09</code>).</p>
+<h2>Escolha do local</h2>
+<ul>
+<li>Círculo de 300 m de raio <strong>todo livre para pouso de emergência</strong>, sem pessoas, casas, estradas, fios nem árvores acima de 20 m.</li>
+<li>Clareira de 30 × 30 m para decolar e pousar.</li>
+<li>Espaço aéreo consultado e solicitado no SARPAS.</li>
+</ul>
+<h2>Checklist de campo</h2>
+<p><strong>Local</strong></p>
+<ul>
+<li>☐ Vento até 5 m/s, sem chuva</li>
+<li>☐ Autorização do SARPAS e certidão do SISANT em mãos; número do cadastro no avião</li>
+<li>☐ Observador ao lado do piloto</li>
+</ul>
+<p><strong>Avião</strong></p>
+<ul>
+<li>☐ CG a 66 mm do BA, com bateria</li>
+<li>☐ Hélices apertadas e no sentido certo</li>
+<li>☐ Barras, motores e parafusos da asa firmes</li>
+<li>☐ Comandos no sentido certo em FBWA</li>
+<li>☐ Tampa presa</li>
+</ul>
+<p><strong>Eletrônica</strong></p>
+<ul>
+<li>☐ Bateria a 16,6 V ou mais</li>
+<li>☐ 12 satélites ou mais, HDOP abaixo de 1,5</li>
+<li>☐ Failsafe do rádio testado hoje</li>
+<li>☐ Teste de alcance do rádio feito hoje</li>
+<li>☐ Cerca ativa; missão certa carregada</li>
+</ul>
+<p><strong>Voo</strong></p>
+<ul>
+<li>☐ Todos a mais de 10 m; anuncie "ARMADO"</li>
+<li>☐ Paire 10 s em QLOITER antes de passar para AUTO</li>
+</ul>
+<h2>Durante o voo</h2>
+<ul>
+<li>Rádio na mão e olhos no avião. O observador cuida do tempo e do espaço aéreo.</li>
+<li>Volte (RTL) se passar de 25 min, se o vento aumentar ou se algo parecer estranho.</li>
+<li>O buzzer da bateria não será ouvido a 200 m. Quem protege é o failsafe da placa.</li>
+</ul>
+<h2>Emergências</h2>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Falha de um motor vertical no pairado</td>
+<td>O avião vai cair. Afaste-se e corte os motores perto do chão. Por isso, paire pouco e baixo, longe de todos</td>
+</tr>
+<tr>
+<td>Falha de um motor vertical em cruzeiro</td>
+<td>Não volte ao pairado. Plane em FBWA e pouse de barriga, na grama</td>
+</tr>
+<tr>
+<td>Falha do motor de cruzeiro</td>
+<td>A placa liga os verticais e volta sozinha (98 s no simulador, com muito consumo). Se estiver perto do chão ou com pouca bateria, passe para QLAND</td>
+</tr>
+<tr>
+<td>Avião oscilando no pairado</td>
+<td>Desça com suavidade em QLAND</td>
+</tr>
+<tr>
+<td>Perda de rádio</td>
+<td>Após 5 s, a placa volta e pousa sozinha</td>
+</tr>
+<tr>
+<td>Bateria a 25% / 15%</td>
+<td>Volta sozinho / pousa onde estiver</td>
+</tr>
+<tr>
+<td>GPS ruim</td>
+<td>FBWA para voar e QHOVER para pousar</td>
+</tr>
+<tr>
+<td>Aeronave tripulada próxima</td>
+<td>Desça e pouse imediatamente (obrigatório)</td>
+</tr>
+</tbody>
+</table><h1 id="c8">8. Testes e segurança</h1>
+<p>Faça na ordem. Só avance quando cumprir o critério. Depois de cada voo, baixe o log.</p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Teste</th>
+<th>Só avance se</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Bancada, <strong>sem hélices</strong></td>
+<td>Ordem e giro dos motores, comandos, failsafe e corte corretos</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Pulos de 30 cm em QSTABILIZE</td>
+<td>5 pulos nivelados, sem tendência a capotar</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pairado livre a 2–5 m</td>
+<td>3 voos de 1 min em QHOVER e QLOITER, motores mornos</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Transição de ida a 40 m, em FBWA</td>
+<td>Acelera e voa sem perder mais de 5 m</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Voo de asa e volta ao pairado</td>
+<td>5 transições em cada sentido, sem susto</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Missão de 1 volta</td>
+<td>2 execuções limpas, com cerca ativa</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Mais voltas: 3, 6 e 12</td>
+<td>Pousa com 25% ou mais de bateria</td>
+</tr>
+</tbody>
+</table>
+<h2>Fase 1 — Primeiros pulos</h2>
+<ul>
+<li>Vento abaixo de 3 m/s, grama curta, todos a 10 m ou mais.</li>
+<li><strong>Não segure o avião na mão nem o amarre a uma corda curta.</strong> A corda confunde o controle e pode virar o avião.</li>
+<li>Suba o acelerador devagar. Se inclinar para um lado ainda no chão, <strong>corte</strong>: a causa costuma ser motor ou hélice trocados.</li>
+</ul>
+<h2>Fase 2 — Pairado</h2>
+<ul>
+<li>Compare a corrente com o previsto (~40 A). Acima de 48 A, revise peso e hélices.</li>
+<li>Se os quatro motores trabalham desiguais no log (<code>RCOU</code>), há CG fora do lugar ou motor torto.</li>
+<li>Diferença entre os pares M1+M2 e M3+M4 indica inclinação desigual dos motores.</li>
+<li>Rode o QAUTOTUNE em dia sem vento e guarde os ganhos.</li>
+</ul>
+<h2>Fases 3 e 4 — Transição</h2>
+<ul>
+<li>Faça a <strong>40 m</strong>: altura dá tempo de reagir e respeita o limite de 60 m.</li>
+<li>Transição sempre contra o vento.</li>
+<li>Se algo sair errado, volte para QLOITER.</li>
+<li>Em cruzeiro, anote a corrente real e corrija <code>calculos.py</code>.</li>
+<li>Compare o pitot com o GPS. Se bater, use <code>ARSPD_USE</code> = 1 e <code>Q_ASSIST_SPEED</code> = 11.</li>
+</ul>
+<h2>Fase 6 — 15 km</h2>
+<p>Antes das 12 voltas, use o consumo de 6 voltas para prever o total. Não tente se a conta passar de 70% da bateria.</p>
+<h2>Problemas comuns</h2>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Causa provável</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capota na decolagem</td>
+<td>Motor ou hélice trocados</td>
+<td>Refazer a fase 0</td>
+</tr>
+<tr>
+<td>Oscilação rápida</td>
+<td>Ganho alto ou barra solta</td>
+<td>Conferir parafusos; reduzir <code>Q_A_RAT_*_P</code> e <code>_I</code></td>
+</tr>
+<tr>
+<td>Balanço lento</td>
+<td>Ganho baixo ou CG errado</td>
+<td>Conferir CG; refazer QAUTOTUNE</td>
+</tr>
+<tr>
+<td>Gira sozinho ou guinada fraca</td>
+<td>Inclinação dos motores errada ou desigual</td>
+<td>Conferir os 3° para fora em cada base</td>
+</tr>
+<tr>
+<td>Afunda na transição</td>
+<td>Pouca velocidade ou bateria fraca</td>
+<td>Conferir pitot, motor de cruzeiro e tensão</td>
+</tr>
+<tr>
+<td>Nariz sobe e desce em cruzeiro</td>
+<td>CG atrás</td>
+<td>Mover a bateria para a frente</td>
+</tr>
+<tr>
+<td>Erro de bússola com motor ligado</td>
+<td>Fio de potência perto do GPS</td>
+<td>Afastar; MAGFit</td>
+</tr>
+</tbody>
+</table>
+<h2>Segurança</h2>
+<ul>
+<li>Hélice de 6" corta fundo. Conecte a bateria por último e desconecte primeiro.</li>
+<li>Óculos de proteção nas fases 1 e 2.</li>
+<li>Nunca se aproxime do avião armado.</li>
+<li>Carregue a LiPo com balanceador, em local não inflamável e com alguém por perto. Guarde a 3,8 V por célula. Descarte se estufar.</li>
+<li>Leve extintor ou balde de areia.</li>
+<li>Sem pessoas embaixo da área de voo.</li>
+</ul><h1 id="c9">9. Como o avião se controla</h1>
+<p><img alt="Curva coordenada" src="ilustracoes/curva-coordenada.svg" /></p>
+<h2>No pairado</h2>
+<p>Os quatro motores verticais controlam tudo variando a rotação. Para inclinar, um lado
+acelera e o outro reduz. Para girar o nariz, a placa acelera o par que gira em um sentido
+e reduz o outro. Essa força de giro é fraca. Por isso os motores ficam inclinados 3° para fora, o que a reforça, e a placa
+mantém o nariz virado para o vento.</p>
+<h2>Em cruzeiro</h2>
+<p>Os motores verticais param e as superfícies assumem:</p>
+<table>
+<thead>
+<tr>
+<th>Superfície</th>
+<th>Servo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ailerons</td>
+<td>S6, S7</td>
+<td>inclinam as asas; é a inclinação que faz a curva</td>
+</tr>
+<tr>
+<td>Profundor</td>
+<td>S8</td>
+<td>levanta ou baixa o nariz</td>
+</tr>
+<tr>
+<td>Leme</td>
+<td>S9</td>
+<td>coordena a curva</td>
+</tr>
+</tbody>
+</table>
+<p>Ao inclinar, parte da sustentação aponta para o lado e puxa o avião para dentro da curva.
+Sobra menos força para cima, e o profundor compensa.</p>
+<h2>Na transição</h2>
+<p>É o momento mais delicado. O motor do nariz acelera enquanto os verticais ainda seguram o peso. Acima de
+12 m/s (<code>AIRSPEED_MIN</code>), eles reduzem aos poucos, em 5 s, até a asa sustentar sozinha.</p>
+<h2>O que o ArduPilot faz</h2>
+<ul>
+<li><strong>Navegação (L1):</strong> decide quanto inclinar para seguir a rota.</li>
+<li><strong>Atitude:</strong> move servos e motores para cumprir a inclinação pedida.</li>
+<li><strong>Energia (TECS):</strong> combina profundor e motor para manter altura e velocidade.</li>
+</ul>
+<p>Você define a missão; a placa cuida do resto. O piloto continua responsável e pode assumir a qualquer momento.</p><h1 id="c10">10. Simulação e incertezas</h1>
+<p>O avião foi voado no simulador oficial do ArduPilot (SITL), com o ArduPlane 4.7.3, o arquivo
+<code>ardupilot/quadplane.param</code> e a missão de <code>docs/06</code>. A massa, a asa e os motores do modelo são os deste projeto.</p>
+<h2>Resultados</h2>
+<p>Nos dez cenários o avião decolou, voou e pousou sozinho, sem passar de 50 m de altura nem de 231 m de distância.</p>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Voo</th>
+<th>Bateria usada</th>
+<th>Pouso a</th>
+<th>Toque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missão de 15 km, vento 2 m/s</td>
+<td>19,7 min</td>
+<td>53%</td>
+<td>0,0 m</td>
+<td>0,5 m/s</td>
+</tr>
+<tr>
+<td><strong>Missão de 15 km, vento 5 m/s com turbulência</strong></td>
+<td><strong>21,0 min</strong></td>
+<td><strong>52%</strong></td>
+<td><strong>0,4 m</strong></td>
+<td><strong>0,7 m/s</strong></td>
+</tr>
+<tr>
+<td>3 voltas, vento 8 m/s</td>
+<td>7,2 min</td>
+<td>25%</td>
+<td>0,4 m</td>
+<td>0,8 m/s</td>
+</tr>
+<tr>
+<td>3 voltas, sem pitot</td>
+<td>5,8 min</td>
+<td>28%</td>
+<td>0,1 m</td>
+<td>0,6 m/s</td>
+</tr>
+<tr>
+<td>3 voltas, campo a 1000 m de altitude</td>
+<td>6,2 min</td>
+<td>27%</td>
+<td>0,2 m</td>
+<td>0,6 m/s</td>
+</tr>
+<tr>
+<td>3 voltas, avião com 2,3 kg</td>
+<td>6,5 min</td>
+<td>29%</td>
+<td>0,2 m</td>
+<td>0,6 m/s</td>
+</tr>
+<tr>
+<td>Rádio desligado em voo</td>
+<td>voltou e pousou em 63 s</td>
+<td>—</td>
+<td>0,3 m</td>
+<td>0,5 m/s</td>
+</tr>
+<tr>
+<td>Bateria baixa em voo</td>
+<td>voltou e pousou em 70 s</td>
+<td>—</td>
+<td>2,7 m</td>
+<td>0,7 m/s</td>
+</tr>
+<tr>
+<td>Bateria crítica em voo</td>
+<td>pousou onde estava, em 57 s</td>
+<td>—</td>
+<td><strong>210 m</strong></td>
+<td>0,7 m/s</td>
+</tr>
+<tr>
+<td>Motor do nariz parado em voo</td>
+<td>voltou com os verticais em 98 s</td>
+<td>—</td>
+<td>0,2 m</td>
+<td>0,7 m/s</td>
+</tr>
+</tbody>
+</table>
+<p>"Pouso a" é a distância até o ponto de decolagem. Na bateria crítica o avião desce no próprio círculo:
+<strong>o campo precisa estar livre em toda a volta</strong>, não só no centro.</p>
+<p>O cálculo de <code>PROJETO.md</code> prevê 65% da bateria com vento de 5 m/s; o simulador, 52%. Planeje pelo valor maior.</p>
+<h2>O que o simulador corrigiu</h2>
+<table>
+<thead>
+<tr>
+<th>Problema encontrado</th>
+<th>Correção</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motores de 1950 KV não seguravam o avião na descida</td>
+<td>Motores de 2300–2400 KV, próprios para 4S</td>
+</tr>
+<tr>
+<td>O avião rodopiava no pairado, sem força de guinada</td>
+<td>Motores inclinados 3° para fora; nariz para o vento (<code>Q_WVANE_ENABLE</code>)</td>
+</tr>
+<tr>
+<td>Com vento, estol sem socorro dos motores verticais</td>
+<td><code>Q_ASSIST_SPEED</code> e <code>Q_ASSIST_ALT</code> ligados</td>
+</tr>
+<tr>
+<td>Passava do ponto de pouso</td>
+<td>Freada mais cedo (<code>Q_TRANS_DECEL</code> = 1,5)</td>
+</tr>
+</tbody>
+</table>
+<h2>Limites do simulador</h2>
+<p>O modelo é simplificado. Ele <strong>não</strong> testa:</p>
+<ul>
+<li>a fiação e a ordem real das saídas: o SITL usa pinagem própria, então a fase 0 de <code>docs/07</code> continua obrigatória;</li>
+<li>vibração, flexão da estrutura, interferência na bússola e aquecimento;</li>
+<li>o arrasto e o estol verdadeiros da asa, que entram como estimativa;</li>
+<li>os ganhos finos do controle no avião real, que dependem do QAUTOTUNE.</li>
+</ul>
+<p>Os consumos também dependem das eficiências supostas no projeto, inclusive a do motor do nariz.</p>
+<h2>O que já tem fonte e o que falta medir</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regras da ANAC e do DECEA</td>
+<td>conferidas nos textos oficiais (<code>PROJETO.md</code>)</td>
+</tr>
+<tr>
+<td>Empuxo e consumo dos motores verticais</td>
+<td>ensaio medido em 4S (<code>docs/01</code>)</td>
+</tr>
+<tr>
+<td>Parâmetros e missão</td>
+<td>aceitos e voados no ArduPlane 4.7.3</td>
+</tr>
+<tr>
+<td>Peso do foamboard</td>
+<td>300 a 675 g/m² em <a href="https://www.vortex-rc.com/2016/09/01/foamboard-comparion-review/">placas medidas</a>; o projeto usa 500. <strong>Pese a sua</strong></td>
+</tr>
+<tr>
+<td>Preços</td>
+<td>anúncios de dezembro de 2026; itens com * são estimativas</td>
+</tr>
+<tr>
+<td>Peso final e CG</td>
+<td><strong>pese e equilibre o avião pronto</strong></td>
+</tr>
+<tr>
+<td>Consumo em cruzeiro</td>
+<td><strong>meça nas fases 4 e 5</strong> e corrija <code>calculos.py</code></td>
+</tr>
+<tr>
+<td>Resistência da estrutura</td>
+<td><strong>só o avião real confirma</strong>, por isso os testes em etapas</td>
+</tr>
+</tbody>
+</table>
+<h2>Repetir a simulação</h2>
+<p>O preparo está no início de <code>ferramentas/simular.py</code>. A bateria completa leva cerca de 15 minutos em um computador simples.</p></body></html>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="sans-serif">
+  <title>Como o avião curva — curva coordenada</title>
+  <rect width="1000" height="560" fill="#fdfdfa"/>
+
+  <text x="500" y="30" text-anchor="middle" font-size="20" font-weight="bold">Como o avião curva — a curva coordenada</text>
+  <text x="500" y="50" text-anchor="middle" font-size="12" fill="#666">em voo de asa fixa, quem curva é a inclinação (bank); o leme só coordena</text>
+
+  <!-- ============ PAINEL ESQUERDO: vista traseira ============ -->
+  <text x="250" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">Vista traseira — avião inclinado 30°</text>
+
+  <!-- horizonte -->
+  <line x1="60" y1="420" x2="440" y2="420" stroke="#999" stroke-width="1" stroke-dasharray="6,4"/>
+  <text x="60" y="436" font-size="10" fill="#999">horizonte</text>
+
+  <!-- asa inclinada -->
+  <line x1="109" y1="230" x2="351" y2="370" stroke="#a80" stroke-width="8" stroke-linecap="round"/>
+  <!-- fuselagem -->
+  <circle cx="230" cy="300" r="18" fill="#eef" stroke="#446" stroke-width="2"/>
+  <!-- cauda vista de trás -->
+  <line x1="230" y1="300" x2="230" y2="345" stroke="#446" stroke-width="3"/>
+
+  <!-- vetor sustentação L (perpendicular à asa, inclinado 30°) -->
+  <line x1="230" y1="300" x2="290" y2="185" stroke="#36c" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="306" y="200" font-size="14" font-weight="bold" fill="#36c">L — sustentação</text>
+
+  <!-- componentes -->
+  <line x1="230" y1="185" x2="290" y2="185" stroke="#0a0" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr2)"/>
+  <text x="285" y="172" text-anchor="end" font-size="10" font-weight="bold" fill="#0a0">componente horizontal = faz o avião curvar</text>
+  <line x1="290" y1="300" x2="290" y2="185" stroke="#c00" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr3)"/>
+  <text x="296" y="270" font-size="10" font-weight="bold" fill="#c00">componente vertical</text>
+  <text x="296" y="284" font-size="10" fill="#c00">= sustenta o peso</text>
+
+  <!-- peso -->
+  <line x1="230" y1="300" x2="230" y2="390" stroke="#555" stroke-width="2" marker-end="url(#arr4)"/>
+  <text x="238" y="355" font-size="10" fill="#555">W — peso</text>
+
+  <!-- trajetória de curva -->
+  <path d="M400,240 Q455,270 440,330" fill="none" stroke="#c00" stroke-width="2" stroke-dasharray="7,4" marker-end="url(#arr3)"/>
+  <text x="425" y="225" text-anchor="middle" font-size="10" fill="#c00">trajetória</text>
+
+  <!-- ângulo -->
+  <path d="M230,300 L230,235 A65,65 0 0 1 262,244" fill="none" stroke="#666"/>
+  <text x="255" y="232" font-size="10" fill="#666">30°</text>
+
+  <!-- ============ PAINEL DIREITO: superfícies ============ -->
+  <text x="740" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">Quem faz o quê — superfícies de comando</text>
+
+  <!-- mini avião vista superior -->
+  <rect x="560" y="140" width="290" height="45" fill="#fff8e0" stroke="#a80" stroke-width="2"/>
+  <rect x="690" y="120" width="32" height="200" fill="#eef" stroke="#446" stroke-width="1.5"/>
+  <rect x="630" y="290" width="150" height="28" fill="#fff8e0" stroke="#a80" stroke-width="1.5"/>
+  <rect x="700" y="318" width="12" height="45" fill="#fff8e0" stroke="#a80" stroke-width="1.5"/>
+
+  <!-- ailerons hachurados -->
+  <rect x="566" y="168" width="70" height="16" fill="none" stroke="#36c" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <rect x="774" y="168" width="70" height="16" fill="none" stroke="#36c" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="601" y="158" text-anchor="middle" font-size="10" fill="#36c">aileron ↓ sobe asa</text>
+  <text x="809" y="158" text-anchor="middle" font-size="10" fill="#36c">aileron ↑ desce asa</text>
+  <text x="601" y="206" text-anchor="middle" font-size="9" fill="#36c">(servo S6)</text>
+  <text x="809" y="206" text-anchor="middle" font-size="9" fill="#36c">(servo S7)</text>
+  <text x="705" y="110" text-anchor="middle" font-size="10" fill="#446">asa</text>
+
+  <!-- profundor -->
+  <rect x="630" y="306" width="150" height="12" fill="none" stroke="#c60" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="705" y="340" text-anchor="middle" font-size="10" fill="#c60"></text>
+
+  <!-- leme -->
+  <rect x="700" y="345" width="12" height="18" fill="none" stroke="#080" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="800" y="335" font-size="10" fill="#c60">profundor (S8): nariz sobe/desce</text>
+  <text x="706" y="378" text-anchor="middle" font-size="10" fill="#080">leme — coordena a curva (S9)</text>
+
+  <!-- ============ SEQUÊNCIA ============ -->
+  <rect x="60" y="460" width="880" height="80" fill="#f6f6f2" stroke="#ccc"/>
+  <text x="80" y="484" font-size="13" font-weight="bold">Sequência de uma curva (autônoma)</text>
+  <g font-size="11" fill="#333">
+    <text x="80" y="506">1. L1/GPS decide: "curvar à direita" → 2. ailerons inclinam o avião ~20–30° → 3. componente horizontal de L vira o avião</text>
+    <text x="80" y="526">4. leme compensa a guinada adversa (coordena) → 5. profundor compensa a sustentação perdida → altitude mantida</text>
+  </g>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#36c"/>
+    </marker>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#0a0"/>
+    </marker>
+    <marker id="arr3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#c00"/>
+    </marker>
+    <marker id="arr4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#555"/>
+    </marker>
+  </defs>
+</svg>
