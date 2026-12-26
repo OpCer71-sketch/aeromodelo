@@ -46,5 +46,5 @@ Edite sempre os arquivos `.md`; o HTML e o PDF são sobrescritos.
 
 ## Projeto irmão
 
-O [drone de 6 polegadas](https://github.com/OpCer71-sketch/drone) usa os mesmos motores, bateria e tubo. É mais simples e
-serve de treino antes do avião. No computador, ele fica na subpasta `drone/`, com repositório próprio.
+O [minidrone com ESP32](https://github.com/OpCer71-sketch/drone) é um projeto pequeno e barato, controlado pelo celular, para
+aprender solda, impressão 3D e pilotagem antes do avião. No computador, ele fica na subpasta `drone/`, com repositório próprio.
