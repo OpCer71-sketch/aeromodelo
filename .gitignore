@@ -3,3 +3,4 @@ venv/
 arduplane
 *.waypoints
 simulacao-*.json
+/drone/

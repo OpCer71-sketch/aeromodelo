@@ -3,6 +3,10 @@
 Asa fixa de foamboard com decolagem e pouso vertical, navegação por GPS (ArduPilot),
 sem impressora 3D. Voa 15 km em cerca de 20 minutos, em circuito ao redor do piloto.
 
+![Avião em voo, imagem de IA](ilustracoes/aviao-ia.jpg)
+
+*Imagem gerada por IA a partir das medidas do projeto: o avião ainda não foi construído. Para construir, use as plantas:*
+
 ![Vista superior](ilustracoes/vista-superior.svg)
 
 > **Calculado e testado no simulador, ainda não construído nem voado.** Siga os testes de
@@ -39,3 +43,8 @@ python ferramentas/simular.py ./arduplane        # voa a missão no simulador (p
 As medidas ficam no início de `ferramentas/calculos.py`. Se mudar alguma, rode os
 scripts e atualize também o texto em `docs/`, que não é gerado automaticamente.
 Edite sempre os arquivos `.md`; o HTML e o PDF são sobrescritos.
+
+## Projeto irmão
+
+O [drone de 6 polegadas](https://github.com/OpCer71-sketch/drone) usa os mesmos motores, bateria e tubo. É mais simples e
+serve de treino antes do avião. No computador, ele fica na subpasta `drone/`, com repositório próprio.
